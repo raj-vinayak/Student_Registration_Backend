@@ -1,0 +1,3546 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Portal</title>
+<style>
+    * {
+        box-sizing: border-box;
+    }
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #eef2f7;
+        color: #263445;
+    }
+    .registration {
+        width: 420px;
+        max-width: 95%;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px #0002;
+    }
+    h2 {
+        text-align: center;
+        color: #173b65;
+    }
+    label {
+        display: block;
+        margin-top: 14px;
+        font-weight: bold;
+    }
+    input {
+        width: 100%;
+        padding: 11px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+    button {
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+        padding: 12px;
+        background: #173b65;
+        color: white;
+        font-size: 15px;
+    }
+    .register-btn {
+        width: 100%;
+        margin-top: 22px;
+    }
+    button:hover {
+        background: #285d91;
+    }
+    .dashboard {
+        display: none;
+    }
+    header {
+        background: #173b65;
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    header h2 {
+        color: white;
+        margin: 0;
+    }
+    .logout {
+        background: #e05252;
+    }
+    .welcome {
+        padding: 25px;
+        background: white;
+        margin: 20px;
+        border-radius: 10px;
+    }
+    .student-details {
+        background: white;
+        margin: 20px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    .detail {
+        padding: 12px;
+        background: #eef3f9;
+        border-radius: 6px;
+    }
+    .detail strong {
+        display: block;
+        color: #173b65;
+        margin-bottom: 6px;
+    }
+    .folders {
+        margin: 20px;
+    }
+    .folder-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+    .folder {
+        background: white;
+        padding: 25px 15px;
+        border-radius: 10px;
+        text-align: center;
+        cursor: pointer;
+        box-shadow: 0 3px 10px #0001;
+        transition: 0.2s;
+    }
+    .folder:hover {
+        transform: translateY(-4px);
+        background: #e2edfa;
+    }
+    .folder span {
+        font-size: 38px;
+    }
+    .folder h3 {
+        color: #173b65;
+    }
+    .content-box {
+        display: none;
+        background: white;
+        padding: 25px;
+        margin: 20px;
+        border-radius: 10px;
+    }
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: #777;
+    }
+    @media(max-width: 650px) {
+        .folder-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+        header {
+            gap: 15px;
+        }
+    }
+.syllabus-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+.syllabus-table th,
+.syllabus-table td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: left;
+}
+.syllabus-table th {
+    background: #173b65;
+    color: white;
+}
+#syllabusDetails h3 {
+    color: #173b65;
+    margin-top: 25px;
+}
+#syllabusDetails li {
+    margin-bottom: 12px;
+}
+/* FEE PAYMENT PAGE */
+
+.fee-summary {
+    margin-top: 20px;
+}
+
+.fee-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.fee-card {
+    background: #eef3f9;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.fee-card h3 {
+    color: #173b65;
+    font-size: 15px;
+}
+
+.fee-card p {
+    font-size: 23px;
+    font-weight: bold;
+    color: #173b65;
+}
+
+#feeForm {
+    max-width: 500px;
+}
+
+#feeForm select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.pay-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+#paymentMessage {
+    margin-top: 20px;
+    color: #187443;
+    font-weight: bold;
+}
+
+@media(max-width: 650px) {
+    .fee-cards {
+        grid-template-columns: 1fr;
+    }
+}
+/* STUDENT PROFILE PAGE */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #eef3f9;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: #d5e3f5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+}
+
+.profile-header h3 {
+    color: #173b65;
+    margin-bottom: 5px;
+}
+
+.profile-header p {
+    margin-top: 5px;
+    color: #666;
+}
+
+.edit-btn {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.cancel-btn {
+    margin-top: 10px;
+    width: 100%;
+    background: #777;
+}
+
+#profileForm {
+    margin-top: 25px;
+    max-width: 500px;
+}
+
+#profileMessage {
+    color: #187443;
+    font-weight: bold;
+    margin-top: 15px;
+}
+/* REPORT CARD PAGE */
+
+.report-header {
+    text-align: center;
+    background: #eef3f9;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.report-header h3 {
+    color: #173b65;
+}
+
+.report-student-details {
+    margin: 20px 0;
+}
+
+.report-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.report-table {
+    min-width: 650px;
+}
+
+.report-table td {
+    text-align: center;
+}
+
+.report-table td:first-child {
+    text-align: left;
+}
+
+.report-summary {
+    margin-top: 25px;
+}
+
+.report-result {
+    background: #eef3f9;
+    border-left: 5px solid #187443;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.report-result h3 {
+    color: #187443;
+}
+
+.report-print-btn {
+    margin-top: 15px;
+    width: 100%;
+}
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    header,
+    footer,
+    .folders,
+    .welcome,
+    .student-details,
+    #folderDescription,
+    #folderTitle,
+    #folderContent > button {
+        display: none !important;
+    }
+
+    #reportCardDetails {
+        display: block !important;
+    }
+
+    .report-print-btn {
+        display: none;
+    }
+
+}
+/* PAYMENT HISTORY PAGE */
+
+#paymentHistoryDetails {
+    margin-top: 20px;
+}
+
+#paymentHistoryDetails h3 {
+    color: #173b65;
+    margin-top: 25px;
+}
+
+#paymentHistoryTableBody td {
+    padding: 12px;
+}
+/* NOTIFICATIONS PAGE */
+
+.notification-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.notification-count {
+    background: #eef3f9;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.notification-count h3 {
+    color: #173b65;
+    font-size: 16px;
+}
+
+.notification-count p {
+    color: #173b65;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.notification-actions {
+    text-align: right;
+    margin: 20px 0;
+}
+
+.notification {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-left: 5px solid #173b65;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.notification.unread {
+    background: #eef3f9;
+    border-left-color: #e05252;
+}
+
+.notification h3 {
+    color: #173b65;
+    margin-bottom: 8px;
+}
+
+.notification p {
+    margin: 8px 0;
+}
+
+.notification small {
+    color: #777;
+}
+
+.notification-tag {
+    background: #d5e3f5;
+    color: #173b65;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.notification button {
+    min-width: 115px;
+}
+
+.notification.read button {
+    background: #777;
+}
+
+@media(max-width: 650px) {
+    .notification-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .notification {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+.payment-status {
+    color: #187443;
+    font-weight: bold;
+}
+
+@media(max-width: 650px) {
+
+    #paymentHistoryDetails table {
+        min-width: 650px;
+    }
+
+}
+/* PAYMENT GATEWAY */
+
+.payment-gateway {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 9999;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.gateway-box {
+    background: white;
+    color: #222;
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.gateway-box h2 {
+    text-align: center;
+    color: #173b65;
+}
+
+.gateway-box label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.gateway-box input,
+.gateway-box select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+.gateway-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 7px;
+    background: #173b65;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.gateway-box button:hover {
+    background: #245786;
+}
+
+.gateway-box .back-btn {
+    background: #666;
+}
+
+.card-row {
+    display: flex;
+    gap: 15px;
+}
+
+.card-row > div {
+    flex: 1;
+}
+
+#upiQr {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 220px;
+    margin: 15px auto;
+    padding: 10px;
+}
+
+.demo-warning {
+    background: #fff3cd;
+    color: #856404;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+#paymentSuccess {
+    text-align: center;
+    padding: 15px;
+}
+/* ===================================
+   NEW REGISTRATION PAGE DESIGN
+=================================== */
+
+#registrationPage {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 6%;
+    background: #f4f7fc;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.registration-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #173b65;
+    margin-bottom: 40px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: #e1ebff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.registration-layout {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.registration-welcome {
+    background: linear-gradient(145deg, #173b65, #245b96);
+    color: white;
+    padding: 45px 35px;
+    border-radius: 22px;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.welcome-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #b9d6ff;
+}
+
+.registration-welcome h1 {
+    font-size: 36px;
+    line-height: 1.25;
+    margin: 25px 0 18px;
+}
+
+.registration-welcome p {
+    color: #d8e7f8;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+.welcome-feature {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #eaf3ff;
+}
+
+.welcome-feature span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff20;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-right: 10px;
+    color: #a9d4ff;
+}
+
+.registration-card {
+    background: white;
+    padding: 38px;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(30, 60, 100, 0.08);
+}
+
+.form-tag {
+    display: inline-block;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.form-heading h2 {
+    text-align: left;
+    color: #172b4d;
+    font-size: 27px;
+    margin: 18px 0 8px;
+}
+
+.form-heading p {
+    color: #718096;
+    margin-bottom: 28px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-field label {
+    display: block;
+    margin: 0 0 8px;
+    color: #34445c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 13px 14px;
+    margin: 0;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    background: #fbfcfe;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.form-field input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: white;
+    box-shadow: 0 0 0 3px #3b82f615;
+}
+
+.register-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 28px;
+    padding: 15px;
+    background: #2563eb;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.register-btn:hover {
+    background: #1d4ed8;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 850px) {
+
+    #registrationPage {
+        padding: 25px 4%;
+    }
+
+    .registration-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .registration-welcome {
+        min-height: auto;
+        padding: 30px;
+    }
+
+    .registration-welcome h1 {
+        font-size: 30px;
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    .registration-card {
+        padding: 24px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .registration-brand {
+        margin-bottom: 25px;
+    }
+
+}
+
+/* ==========================================
+   PROFESSIONAL STUDENT DASHBOARD
+========================================== */
+
+#dashboardPage {
+    display: none;
+    min-height: 100vh;
+    background: #f4f7fb;
+    color: #24344d;
+}
+
+.dashboard-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #17253b;
+    color: white;
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 28px;
+}
+
+.sidebar-logo {
+    height: 43px;
+    width: 43px;
+    background: #263d5d;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.sidebar-brand strong {
+    display: block;
+    font-size: 15px;
+}
+
+.sidebar-brand small {
+    display: block;
+    margin-top: 4px;
+    color: #9eb1cb;
+    font-size: 11px;
+}
+
+.sidebar-label {
+    color: #8093ad;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    margin: 20px 10px 10px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 13px;
+    background: transparent;
+    color: #cbd5e1;
+    text-align: left;
+    border-radius: 9px;
+    margin: 4px 0;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.nav-item span {
+    font-size: 17px;
+    width: 22px;
+    text-align: center;
+}
+
+.nav-item:hover {
+    background: #263952;
+    color: white;
+}
+
+.nav-item.active {
+    background: #2f65b0;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-help {
+    background: #223650;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px 3px;
+}
+
+.sidebar-help strong {
+    font-size: 13px;
+}
+
+.sidebar-help p {
+    color: #b6c6d9;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.logout-nav {
+    color: #ffb6b6;
+}
+
+/* MAIN CONTENT */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 35px;
+}
+
+/* TOPBAR */
+
+.dashboard-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.topbar-subtitle {
+    color: #8a9ab0;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    margin: 0 0 5px;
+}
+
+.dashboard-topbar h2 {
+    margin: 0;
+    text-align: left;
+    font-size: 23px;
+    color: #1b2d48;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #e5eaf1;
+    color: #43556e;
+    font-size: 17px;
+}
+
+.notification-button:hover {
+    background: #eaf1fb;
+}
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-avatar {
+    width: 40px;
+    height: 40px;
+    background: #e4edfc;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+.topbar-profile strong {
+    display: block;
+    color: #263852;
+    font-size: 13px;
+}
+
+.topbar-profile small {
+    display: block;
+    color: #91a0b3;
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+/* WELCOME PANEL */
+
+.dashboard-home .welcome {
+    margin: 0 0 25px;
+    padding: 30px;
+    border-radius: 17px;
+    background: linear-gradient(115deg, #24599a, #3979c7);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.welcome-text {
+    max-width: 600px;
+}
+
+.welcome-small {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #c7e0ff;
+    font-weight: bold;
+}
+
+.dashboard-home .welcome h1 {
+    text-align: left;
+    color: white;
+    font-size: 27px;
+    margin: 14px 0 10px;
+}
+
+.dashboard-home .welcome p {
+    color: #e1efff;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.welcome-illustration {
+    font-size: 75px;
+    opacity: 0.85;
+    padding: 0 25px;
+}
+
+/* SUMMARY CARDS */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #edf0f5;
+    padding: 19px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    box-shadow: 0 3px 12px #1e3a5f05;
+}
+
+.stat-icon {
+    height: 43px;
+    width: 43px;
+    min-width: 43px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.stat-blue .stat-icon {
+    background: #e8f1ff;
+}
+
+.stat-purple .stat-icon {
+    background: #f0eaff;
+}
+
+.stat-green .stat-icon {
+    background: #e3f8ed;
+}
+
+.stat-orange .stat-icon {
+    background: #fff1df;
+}
+
+.stat-info p {
+    color: #8b9aaf;
+    font-size: 11px;
+    margin: 0 0 7px;
+}
+
+.stat-info h3 {
+    color: #253650;
+    font-size: 17px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    color: #1e304a;
+    font-size: 18px;
+    text-align: left;
+    margin: 0 0 6px;
+}
+
+.section-heading p {
+    color: #8a9ab0;
+    font-size: 12px;
+    margin: 0;
+}
+
+.view-profile-btn {
+    background: #edf4ff;
+    color: #2765b5;
+    padding: 10px 14px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.view-profile-btn:hover {
+    background: #dceaff;
+    color: #1d4f91;
+}
+
+/* STUDENT DETAILS */
+
+.dashboard-home .student-details {
+    margin: 0 0 28px;
+    padding: 24px;
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #1e3a5f05;
+}
+
+.dashboard-home .details-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.dashboard-home .detail {
+    background: #f7f9fc;
+    padding: 15px;
+    border: 1px solid #eef1f6;
+    border-radius: 10px;
+}
+
+.dashboard-home .detail strong {
+    color: #8a9ab0;
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.dashboard-home .detail span {
+    color: #2b3e58;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* SERVICES */
+
+.dashboard-home .folders {
+    margin: 0;
+}
+
+.dashboard-home .folder-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.dashboard-home .folder {
+    text-align: left;
+    padding: 22px;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #1e3a5f05;
+    transition: 0.2s;
+}
+
+.dashboard-home .folder:hover {
+    transform: translateY(-3px);
+    background: white;
+    border-color: #d4e4fb;
+    box-shadow: 0 8px 24px #1e3a5f0d;
+}
+
+.dashboard-home .folder span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background: #edf4ff;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.dashboard-home .folder h3 {
+    color: #253650;
+    font-size: 15px;
+    margin: 17px 0 8px;
+}
+
+.dashboard-home .folder p {
+    color: #8999ae;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 15px;
+}
+
+.dashboard-home .folder b {
+    color: #3475c5;
+    font-size: 12px;
+}
+
+/* MODULE CONTENT */
+
+#folderContent {
+    display: none;
+    margin: 0;
+    padding: 25px;
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #1e3a5f05;
+}
+
+#folderContent > h2 {
+    color: #1e304a;
+    text-align: left;
+    font-size: 22px;
+}
+
+#folderContent > button {
+    margin-top: 20px;
+    background: #2563eb;
+}
+
+#dashboardPage footer {
+    color: #95a2b4;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DASHBOARD */
+
+@media(max-width: 1100px) {
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-home .folder-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-main {
+        padding: 25px;
+    }
+
+}
+
+@media(max-width: 750px) {
+
+    .dashboard-shell {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        padding-bottom: 10px;
+    }
+
+    .sidebar-label,
+    .sidebar-help,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar {
+        display: block;
+    }
+
+    .sidebar .nav-item {
+        display: inline-flex;
+        width: auto;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .dashboard-main {
+        padding: 18px;
+    }
+
+    .dashboard-home .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    .dashboard-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 13px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        width: 35px;
+        min-width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .stat-info h3 {
+        font-size: 14px;
+    }
+
+    .dashboard-home .folder-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-home .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-home .welcome {
+        padding: 22px;
+    }
+
+    .welcome-illustration {
+        font-size: 45px;
+        padding: 0 5px;
+    }
+
+    .dashboard-home .welcome h1 {
+        font-size: 22px;
+    }
+
+    .topbar-profile {
+        display: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+}
+/* ===== DASHBOARD LAYOUT FIX ===== */
+
+#dashboardPage .dashboard-shell {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-height: 100vh;
+}
+
+#dashboardPage .sidebar {
+    flex-shrink: 0;
+}
+
+#dashboardPage .dashboard-main {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#dashboardPage #folderContent {
+    width: 100%;
+    box-sizing: border-box;
+}
+/* ===== MOBILE RESPONSIVE FIX ===== */
+
+@media (max-width: 750px) {
+
+    #dashboardPage .dashboard-shell {
+        flex-direction: column;
+    }
+
+    #dashboardPage .sidebar {
+        width: 100%;
+        min-width: 0;
+        flex-shrink: 1;
+        padding: 15px;
+        display: block;
+    }
+
+    #dashboardPage .dashboard-main {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+
+    #dashboardPage .sidebar .nav-item {
+        display: inline-flex;
+        width: auto;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="registration" id="registrationPage">
+
+    <div class="registration-brand">
+        <div class="brand-icon">🎓</div>
+        <span>Student Portal</span>
+    </div>
+
+    <div class="registration-layout">
+
+        <div class="registration-welcome">
+            <span class="welcome-tag">STUDENT MANAGEMENT SYSTEM</span>
+
+            <h1>Welcome to your<br>Student Portal.</h1>
+
+            <p>
+                Register to access your academic information,
+                fee details, examination results and important
+                school announcements in one place.
+            </p>
+
+            <div class="welcome-feature">
+                <span>✓</span> Academic information
+            </div>
+
+            <div class="welcome-feature">
+                <span>✓</span> Fee management
+            </div>
+
+            <div class="welcome-feature">
+                <span>✓</span> Student profile
+            </div>
+
+            <div class="welcome-feature">
+                <span>✓</span> Notifications & updates
+            </div>
+
+        </div>
+
+        <div class="registration-card">
+
+            <div class="form-heading">
+                <span class="form-tag">NEW STUDENT</span>
+                <h2>Create your account</h2>
+                <p>Enter your details to register.</p>
+            </div>
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="name">Student Name</label>
+                        <input type="text" id="name"
+                               placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="class">Class</label>
+                        <input type="text" id="class"
+                               placeholder="e.g. Class XII" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="roll">Roll Number</label>
+                        <input type="number" id="roll"
+                               placeholder="Enter roll number" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="admission">Admission Number</label>
+                        <input type="text" id="admission"
+                               placeholder="Enter admission number" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               placeholder="student@example.com" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Register Student <span>→</span>
+                </button>
+
+                <p class="form-footer">
+                    Student Portal · Academic Session 2026–27
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="dashboard" id="dashboardPage">
+
+    <div class="dashboard-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">🎓</div>
+                <div>
+                    <strong>Student Portal</strong>
+                    <small>Management System</small>
+                </div>
+            </div>
+
+            <p class="sidebar-label">MENU</p>
+
+            <button class="nav-item active" onclick="closeFolder()">
+                <span>▦</span> Dashboard
+            </button>
+
+            <p class="sidebar-label">STUDENT SERVICES</p>
+
+            <button class="nav-item" onclick="openFolder('Profile')">
+                <span>👤</span> My Profile
+            </button>
+
+            <button class="nav-item" onclick="openFolder('Syllabus')">
+                <span>📚</span> Syllabus
+            </button>
+
+            <button class="nav-item" onclick="openFolder('Report Card')">
+                <span>📊</span> Report Card
+            </button>
+
+            <button class="nav-item" onclick="openFolder('Fees')">
+                <span>💳</span> Fee Management
+            </button>
+
+            <button class="nav-item" onclick="openFolder('Payment History')">
+                <span>🧾</span> Payment History
+            </button>
+
+            <button class="nav-item" onclick="openFolder('Notifications')">
+                <span>🔔</span> Notifications
+            </button>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+                    <strong>Student Support</strong>
+                    <p>Need assistance? Contact your school office.</p>
+                </div>
+
+                <button class="nav-item logout-nav" onclick="logout()">
+                    <span>↪</span> Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN AREA -->
+        <main class="dashboard-main">
+            <!-- TOPBAR -->
+            <div class="dashboard-topbar">
+
+                <div>
+                    <p class="topbar-subtitle">STUDENT PORTAL</p>
+                    <h2>Dashboard</h2>
+                </div>
+
+                <div class="topbar-right">
+
+                    <button class="notification-button"
+                            onclick="openFolder('Notifications')">
+                        🔔
+                    </button>
+
+                    <div class="topbar-profile">
+                        <div class="topbar-avatar">👤</div>
+                        <div>
+                            <strong id="topbarStudentName">Student</strong>
+                            <small>Student</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DASHBOARD HOME -->
+            <div class="dashboard-home">
+
+                <!-- WELCOME -->
+                <div class="welcome">
+
+                    <div class="welcome-text">
+                        <span class="welcome-small">STUDENT DASHBOARD</span>
+                        <h1 id="welcomeMessage">Welcome!</h1>
+                        <p>
+                            Here's an overview of your student account
+                            and academic information.
+                        </p>
+                    </div>
+
+                    <div class="welcome-illustration">
+                        🎓
+                    </div>
+
+                </div>
+
+
+                <!-- SUMMARY CARDS -->
+                <div class="dashboard-stats">
+
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon">👤</div>
+                        <div class="stat-info">
+                            <p>Student</p>
+                            <h3 id="dashboardName">Student</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-info">
+                            <p>Class</p>
+                            <h3 id="dashboardClass">—</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-green">
+                        <div class="stat-icon">💳</div>
+                        <div class="stat-info">
+                            <p>Fees Remaining</p>
+                            <h3 id="dashboardRemaining">₹50,000</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-orange">
+                        <div class="stat-icon">🔔</div>
+                        <div class="stat-info">
+                            <p>Notifications</p>
+                            <h3 id="dashboardNotifications">4</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- STUDENT DETAILS -->
+                <div class="student-details">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Student Information</h2>
+                            <p>Your registered student details</p>
+                        </div>
+                        <button class="view-profile-btn"
+                                onclick="openFolder('Profile')">
+                            View Profile →
+                        </button>
+                    </div>
+
+                    <div class="details-grid">
+
+                        <div class="detail">
+                            <strong>Student Name</strong>
+                            <span id="showName"></span>
+                        </div>
+
+                        <div class="detail">
+                            <strong>Class</strong>
+                            <span id="showClass"></span>
+                        </div>
+
+                        <div class="detail">
+                            <strong>Roll Number</strong>
+                            <span id="showRoll"></span>
+                        </div>
+
+                        <div class="detail">
+                            <strong>Admission Number</strong>
+                            <span id="showAdmission"></span>
+                        </div>
+
+                        <div class="detail">
+                            <strong>Date of Birth</strong>
+                            <span id="showDob"></span>
+                        </div>
+
+                        <div class="detail">
+                            <strong>Email Address</strong>
+                            <span id="showEmail"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STUDENT SERVICES -->
+                <div class="folders">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Student Services</h2>
+                            <p>Access your academic and administrative services</p>
+                        </div>
+                    </div>
+
+                    <div class="folder-grid">
+
+                        <div class="folder" onclick="openFolder('Fees')">
+                            <span>💳</span>
+                            <h3>Fee Management</h3>
+                            <p>View and manage your fees</p>
+                            <b>Open →</b>
+                        </div>
+
+                        <div class="folder" onclick="openFolder('Syllabus')">
+                            <span>📚</span>
+                            <h3>Syllabus</h3>
+                            <p>Examination schedule and syllabus</p>
+                            <b>Open →</b>
+                        </div>
+
+                        <div class="folder" onclick="openFolder('Report Card')">
+                            <span>📊</span>
+                            <h3>Report Card</h3>
+                            <p>View academic performance</p>
+                            <b>Open →</b>
+                        </div>
+
+                        <div class="folder" onclick="openFolder('Payment History')">
+                            <span>🧾</span>
+                            <h3>Payment History</h3>
+                            <p>Previous fee transactions</p>
+                            <b>Open →</b>
+                        </div>
+
+                        <div class="folder" onclick="openFolder('Notifications')">
+                            <span>🔔</span>
+                            <h3>Notifications</h3>
+                            <p>School announcements and updates</p>
+                            <b>Open →</b>
+                        </div>
+
+                        <div class="folder" onclick="openFolder('Profile')">
+                            <span>👤</span>
+                            <h3>My Profile</h3>
+                            <p>View and update personal details</p>
+                            <b>Open →</b>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+<div class="content-box" id="folderContent">
+    <h2 id="folderTitle"></h2>
+    <p id="folderDescription"></p>
+    <div id="syllabusDetails" style="display:none;">
+        <hr>
+        <h2>ISC Year 2027 Examination Timetable and Instructions to Candidates</h2>
+        <h3>Examination Timetable</h3>
+        <p>
+            Official examination timetable for ISC Year 2027.
+        </p>
+        <table class="syllabus-table">
+            <tr>
+                <th>Subject</th>
+                <th>Examination Date</th>
+            </tr>
+            <tr></tr>
+                <td>English Paper-1</td>
+                <td>10 February 2027</td>
+            </tr>
+             <tr>
+                <td>English Paper-2</td>
+                <td>15 February 2027</td>
+            </tr>
+            <tr>
+                <td>Chemistry</td>
+                <td>24 February 2027</td>
+            </tr>
+            <tr>
+                <td>Mathematics</td>
+                <td>1 March 2027</td>
+            </tr>
+            <tr>
+                <td>Physics</td>
+                <td>8 March 2027</td>
+            </tr>
+            <tr>
+                <td>Computer Science</td>
+                <td>17 March 2027</td>
+            </tr>
+        </table>
+        <h3>Instructions to Candidates</h3>
+        <ol>
+            <li>Carry your examination admit card.</li>
+            <li>Reach the examination centre before the reporting time.</li>
+            <li>Bring the permitted stationery items.</li>
+            <li>Follow the instructions given by the invigilator.</li>
+            <li>Do not carry prohibited electronic devices.</li>
+            <li>Read the question paper carefully.</li>
+            <li>Maintain discipline during the examination.</li>
+        </ol>
+    </div>
+    <!-- FEE PAYMENT SECTION -->
+
+<div id="feesDetails" style="display:none;">
+
+    <div class="fee-summary">
+
+        <h2>Student Fee Account</h2>
+
+        <div class="fee-cards">
+
+            <div class="fee-card">
+                <h3>Total Annual Fee</h3>
+                <p>₹50,000</p>
+            </div>
+
+            <div class="fee-card">
+                <h3>Amount Paid</h3>
+                <p>₹20,000</p>
+            </div>
+
+            <div class="fee-card">
+                <h3>Remaining Balance</h3>
+                <p>₹30,000</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Pay Your Fees</h2>
+
+    <form id="feeForm">
+
+        <label for="feeAmount">Enter Payment Amount</label>
+        <input
+            type="number"
+            id="feeAmount"
+            placeholder="Enter amount in ₹"
+            min="1"
+            max="30000"
+            required
+        >
+
+        <label for="paymentMethod">Select Payment Method</label>
+
+        <select id="paymentMethod" required>
+            <option value="">Choose Payment Method</option>
+            <option value="UPI">UPI</option>
+            <option value="Debit Card">Debit Card</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Net Banking">Net Banking</option>
+        </select>
+
+        <button type="submit" class="pay-btn">
+            Proceed to Payment
+        </button>
+
+    </form>
+
+    <div id="paymentMessage"></div>
+
+    <hr>
+
+    <h2>Payment History</h2>
+
+    <table class="syllabus-table">
+       <thead>
+            <tr>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Bank</th>
+                <th>Status</th>
+                <th>Receipt</th>
+            </tr>
+        </thead>
+
+        <tbody id="paymentHistory">
+            <tr>
+                <td colspan="6">No new payments recorded.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+<!-- STUDENT PROFILE SECTION -->
+
+<div id="profileDetails" style="display:none;">
+
+    <hr>
+
+    <h2>Student Profile</h2>
+
+    <div class="profile-header">
+        <div class="profile-avatar">👤</div>
+
+        <div>
+            <h3 id="profileName">Student Name</h3>
+            <p id="profileClass">Class</p>
+        </div>
+    </div>
+
+    <h3>Personal Information</h3>
+
+    <div class="details-grid">
+
+        <div class="detail">
+            <strong>Student Name</strong>
+            <span id="profileStudentName"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Class</strong>
+            <span id="profileStudentClass"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Roll Number</strong>
+            <span id="profileRoll"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Admission Number</strong>
+            <span id="profileAdmission"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Date of Birth</strong>
+            <span id="profileDob"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Email Address</strong>
+            <span id="profileEmail"></span>
+        </div>
+
+    </div>
+
+    <button type="button" onclick="editProfile()" class="edit-btn">
+        Edit Profile
+    </button>
+
+    <!-- EDIT PROFILE FORM -->
+
+    <form id="profileForm" style="display:none;">
+
+        <h3>Edit Personal Information</h3>
+
+        <label>Student Name</label>
+        <input type="text" id="editName" required>
+
+        <label>Class</label>
+        <input type="text" id="editClass" required>
+
+        <label>Roll Number</label>
+        <input type="number" id="editRoll" required>
+
+        <label>Admission Number</label>
+        <input type="text" id="editAdmission" required>
+
+        <label>Date of Birth</label>
+        <input type="date" id="editDob" required>
+
+        <label>Email Address</label>
+        <input type="email" id="editEmail" required>
+
+        <button type="submit" class="edit-btn">
+            Save Changes
+        </button>
+
+        <button type="button" onclick="cancelEdit()" class="cancel-btn">
+            Cancel
+        </button>
+
+    </form>
+
+    <p id="profileMessage"></p>
+
+</div>
+<!-- NOTIFICATIONS SECTION -->
+
+<div id="notificationsDetails" style="display:none;">
+
+    <hr>
+
+    <h2>Notifications & Announcements</h2>
+
+    <p>Stay updated with the latest school announcements and reminders.</p>
+
+    <div class="notification-summary">
+
+        <div class="notification-count">
+            <h3>Total Notifications</h3>
+            <p id="totalNotifications">4</p>
+        </div>
+
+        <div class="notification-count">
+            <h3>Unread Notifications</h3>
+            <p id="unreadNotifications">4</p>
+        </div>
+
+    </div>
+
+    <div class="notification-actions">
+        <button type="button" onclick="markAllRead()">
+            Mark All as Read
+        </button>
+    </div>
+
+    <div id="notificationList">
+
+        <div class="notification unread">
+            <div>
+                <span class="notification-tag">Examination</span>
+                <h3>ISC Examination Timetable 2027</h3>
+                <p>The ISC Year 2027 examination timetable is available in the Syllabus section.</p>
+                <small>24 November 2026</small>
+            </div>
+            <button type="button" onclick="markRead(this)">Mark as Read</button>
+        </div>
+
+        <div class="notification unread">
+            <div>
+                <span class="notification-tag">Fees</span>
+                <h3>Fee Payment Reminder</h3>
+                <p>Please check your remaining fee balance and complete the payment before the due date.</p>
+                <small>20 November 2026</small>
+            </div>
+            <button type="button" onclick="markRead(this)">Mark as Read</button>
+        </div>
+
+        <div class="notification unread">
+            <div>
+                <span class="notification-tag">School Update</span>
+                <h3>School Announcement</h3>
+                <p>Students are requested to regularly check the portal for important school updates.</p>
+                <small>15 November 2026</small>
+            </div>
+            <button type="button" onclick="markRead(this)">Mark as Read</button>
+        </div>
+
+        <div class="notification unread">
+            <div>
+                <span class="notification-tag">General</span>
+                <h3>Welcome to Student Portal</h3>
+                <p>Your student portal is now ready. You can access your profile, syllabus and fee details here.</p>
+                <small>10 November 2026</small>
+            </div>
+            <button type="button" onclick="markRead(this)">Mark as Read</button>
+        </div>
+
+    </div>
+
+</div>
+<!-- REPORT CARD SECTION -->
+
+<div id="reportCardDetails" style="display:none;">
+
+    <hr>
+
+    <h2>Half-Yearly Examination Report Card</h2>
+
+    <div class="report-header">
+        <h3>Student Academic Report</h3>
+        <p>Academic Session: 2026–2027</p>
+        <p>Examination: Half-Yearly Examination</p>
+    </div>
+
+    <div class="details-grid report-student-details">
+
+        <div class="detail">
+            <strong>Student Name</strong>
+            <span id="reportName"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Class</strong>
+            <span id="reportClass"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Roll Number</strong>
+            <span id="reportRoll"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Admission Number</strong>
+            <span id="reportAdmission"></span>
+        </div>
+
+    </div>
+
+    <h3>Subject-wise Performance</h3>
+
+    <div class="report-table-container">
+
+        <table class="syllabus-table report-table">
+
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Maximum Marks</th>
+                    <th>Marks Obtained</th>
+                    <th>Percentage</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportCardTable">
+
+                <tr>
+                    <td>English</td>
+                    <td>100</td>
+                    <td>85</td>
+                    <td>85%</td>
+                    <td>A</td>
+                </tr>
+
+                <tr>
+                    <td>Physics</td>
+                    <td>100</td>
+                    <td>78</td>
+                    <td>78%</td>
+                    <td>B+</td>
+                </tr>
+
+                <tr>
+                    <td>Chemistry</td>
+                    <td>100</td>
+                    <td>82</td>
+                    <td>82%</td>
+                    <td>A</td>
+                </tr>
+
+                <tr>
+                    <td>Mathematics</td>
+                    <td>100</td>
+                    <td>91</td>
+                    <td>91%</td>
+                    <td>A+</td>
+                </tr>
+
+                <tr>
+                    <td>Computer Science</td>
+                    <td>100</td>
+                    <td>88</td>
+                    <td>88%</td>
+                    <td>A</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- RESULT SUMMARY -->
+
+    <div class="fee-cards report-summary">
+
+        <div class="fee-card">
+            <h3>Total Marks</h3>
+            <p id="reportTotal">424 / 500</p>
+        </div>
+
+        <div class="fee-card">
+            <h3>Percentage</h3>
+            <p id="reportPercentage">84.8%</p>
+        </div>
+
+        <div class="fee-card">
+            <h3>Overall Grade</h3>
+            <p id="reportGrade">A</p>
+        </div>
+
+    </div>
+
+    <div class="report-result">
+        <h3>Result: PASS</h3>
+        <p>Remarks: Good performance. Keep working hard.</p>
+    </div>
+
+    <button type="button" onclick="printReportCard()" class="report-print-btn">
+        Print Report Card
+    </button>
+
+</div>
+<!-- PAYMENT GATEWAY -->
+
+<div id="paymentGateway" class="payment-gateway" style="display:none;">
+
+    <div class="gateway-box">
+
+        <button type="button" onclick="cancelPayment()" class="back-btn">
+            ← Back to Fees
+        </button>
+
+        <h2>Secure Payment Gateway</h2>
+
+        <p id="gatewayAmount"></p>
+        <p id="gatewayMethod"></p>
+
+        <!-- CARD PAYMENT -->
+
+        <div id="cardPayment" style="display:none;">
+
+            <h3>Card Payment</h3>
+
+            <label>Cardholder Name</label>
+            <input type="text" id="cardName" placeholder="Demo name">
+
+            <label>Card Number</label>
+            <input type="text" id="cardNumber"
+                   placeholder="XXXX XXXX XXXX XXXX"
+                   maxlength="19">
+
+            <div class="card-row">
+
+                <div>
+                    <label>Expiry Date</label>
+                    <input type="text" placeholder="MM/YY" id="cardExpiry">
+                </div>
+
+                <div>
+                    <label>CVV</label>
+                    <input type="password" placeholder="XXX"
+                           id="cardCvv" maxlength="3">
+                </div>
+
+            </div>
+
+            <button type="button" onclick="simulatePayment()">
+                Pay Now
+            </button>
+
+        </div>
+
+        <!-- NET BANKING -->
+
+        <div id="netBanking" style="display:none;">
+
+            <h3>Select Your Bank</h3>
+
+            <select id="bankName">
+                <option value="">Select Bank</option>
+                <option>State Bank of India</option>
+                <option>HDFC Bank</option>
+                <option>ICICI Bank</option>
+                <option>Axis Bank</option>
+                <option>Punjab National Bank</option>
+                <option>Bank of Baroda</option>
+            </select>
+
+            <button type="button" onclick="simulatePayment()">
+                Continue to Bank
+            </button>
+
+        </div>
+
+        <!-- UPI -->
+
+        <div id="upiPayment" style="display:none;">
+
+            <h3>UPI Payment</h3>
+
+            <p>Scan this DEMO QR code</p>
+
+            <div id="upiQr" class="upi-qr-box"></div>
+            <p>Demo UPI ID: studentportal@demo</p>
+
+            <button type="button" onclick="simulatePayment()">
+                Simulate UPI Payment
+            </button>
+
+        </div>
+
+        <!-- SUCCESS -->
+
+        <div id="paymentSuccess" style="display:none;">
+
+            <h2 style="color:green;">✓ Payment Successful!</h2>
+
+            <p id="successMessage"></p>
+
+            <button type="button" onclick="finishPayment()">
+                Return to Fees
+            </button>
+
+        </div>
+
+        <p class="demo-warning">
+            ⚠️ This is a demonstration only. No real payment is processed.
+            Never enter actual banking details.
+        </p>
+
+    </div>
+
+</div>
+<!-- PAYMENT HISTORY SECTION -->
+
+<div id="paymentHistoryDetails" style="display:none;">
+
+    <hr>
+
+    <h2>Payment History</h2>
+
+    <p>View all your previous fee payment transactions.</p>
+
+    <!-- PAYMENT SUMMARY -->
+
+    <div class="fee-cards">
+
+        <div class="fee-card">
+            <h3>Total Transactions</h3>
+            <p id="totalTransactions">0</p>
+        </div>
+
+        <div class="fee-card">
+            <h3>Total Amount Paid</h3>
+            <p id="totalAmountPaid">₹0</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h3>Transaction Details</h3>
+
+    <div style="overflow-x:auto;">
+
+        <table class="syllabus-table">
+
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Bank</th>
+                    <th>Status</th>
+                    <th>Receipt</th>
+                </tr>
+            </thead>
+            <tbody id="paymentHistoryTableBody">
+
+                <tr>
+                    <td colspan="6">No payment records available.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p id="historyMessage"></p>
+
+</div>
+    <button onclick="closeFolder()">Go Back</button>
+</div>
+</main>
+</div>
+<footer>
+    Student Management Portal | 2026
+</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+    document.getElementById("studentForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const student = {
+        name: document.getElementById("name").value.trim(),
+        studentClass: document.getElementById("class").value.trim(),
+        roll: document.getElementById("roll").value.trim(),
+        admission: document.getElementById("admission").value.trim(),
+        dob: document.getElementById("dob").value,
+        email: document.getElementById("email").value.trim()
+    };
+
+    try {
+
+        const response = await fetch("/api/students", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                student_name: student.name,
+                class_name: student.studentClass,
+                roll_number: student.roll,
+                admission_number: student.admission,
+                date_of_birth: student.dob,
+                email: student.email
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.error || "Registration failed.");
+            return;
+        }
+
+        // Save student information for the current session
+        sessionStorage.setItem(
+            "studentData",
+            JSON.stringify(student)
+        );
+
+        alert("Registration successful! Student ID: " + result.student_id);
+
+        showDashboard(student);
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        alert(
+            "Unable to connect to the backend. " +
+            "Please make sure the server is running."
+        );
+
+    }
+
+});
+async function showDashboard(student) {
+
+    try {
+
+        // Fetch student information from the database
+        const response = await fetch(
+            `/api/students/${encodeURIComponent(student.admission)}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch student data");
+        }
+
+        const dbStudent = await response.json();
+
+        // Convert database fields into the format used by the dashboard
+        student = {
+            name: dbStudent.student_name,
+            studentClass: dbStudent.class_name,
+            roll: dbStudent.roll_number,
+            admission: dbStudent.admission_number,
+            dob: dbStudent.date_of_birth,
+            email: dbStudent.email
+        };
+
+        // Display dashboard
+        document.getElementById("registrationPage").style.display = "none";
+        document.getElementById("dashboardPage").style.display = "block";
+
+        document.getElementById("welcomeMessage").textContent =
+            "Welcome, " + student.name + "!";
+
+        document.getElementById("showName").textContent =
+            student.name;
+
+        document.getElementById("showClass").textContent =
+            student.studentClass;
+
+        document.getElementById("showRoll").textContent =
+            student.roll;
+
+        document.getElementById("showAdmission").textContent =
+            student.admission;
+
+        document.getElementById("showDob").textContent =
+            student.dob;
+
+        document.getElementById("showEmail").textContent =
+            student.email;
+
+        // Update topbar
+        document.getElementById("topbarStudentName").textContent =
+            student.name;
+
+        // Update dashboard elements
+        document.getElementById("dashboardName").textContent =
+            student.name;
+
+        document.getElementById("dashboardClass").textContent =
+            student.studentClass;
+
+        // Keep the latest database data in session storage
+        sessionStorage.setItem("studentData", JSON.stringify(student));
+
+    } catch (error) {
+
+        console.error("Dashboard loading error:", error);
+
+        alert("Unable to load dashboard information from the database.");
+
+    }
+
+}
+    function openFolder(folderName) {
+    const descriptions = {
+        "Fees": "Your fee details will appear here.",
+        "Syllabus": "ISC Year 2027 Examination information.",
+        "Report Card": "Your examination results will appear here.",
+        "Payment History": "Your previous payment records will appear here.",
+        "Notifications": "Important school announcements will appear here.",
+        "Profile": "Your complete student profile will appear here."
+    };
+    document.getElementById("folderTitle").textContent =
+        "📁 " + folderName;
+    document.getElementById("folderDescription").textContent =
+        descriptions[folderName];
+    if (folderName === "Syllabus") {
+        document.getElementById("syllabusDetails").style.display = "block";
+    } else {
+        document.getElementById("syllabusDetails").style.display = "none";
+    }
+    // Display correct folder content
+
+document.getElementById("syllabusDetails").style.display =
+    folderName === "Syllabus" ? "block" : "none";
+
+document.getElementById("feesDetails").style.display =
+    folderName === "Fees" ? "block" : "none";
+    document.getElementById("profileDetails").style.display =
+    folderName === "Profile" ? "block" : "none";
+    document.getElementById("paymentHistoryDetails").style.display =
+    folderName === "Payment History" ? "block" : "none";
+    document.getElementById("reportCardDetails").style.display =
+    folderName === "Report Card" ? "block" : "none";
+    document.getElementById("notificationsDetails").style.display =
+    folderName === "Notifications" ? "block" : "none";
+
+if (folderName === "Payment History") {
+    loadPaymentHistory();
+}
+
+if (folderName === "Profile") {
+    loadProfile();
+}
+if (folderName === "Report Card") {
+    loadReportCard();
+}
+    document.getElementById("folderContent").style.display = "block";
+    document.querySelector(".dashboard-home").style.display = "none";;
+}
+    function closeFolder() {
+
+    document.getElementById("folderContent").style.display = "none";
+
+    document.querySelector(".dashboard-home").style.display = "block";
+
+}
+    function logout() {
+        sessionStorage.removeItem("studentData");
+        document.getElementById("dashboardPage").style.display = "none";
+        document.getElementById("registrationPage").style.display = "block";
+        document.getElementById("studentForm").reset();
+    }
+    // FEE PAYMENT SYSTEM (DEMO)
+
+const TOTAL_FEE = 50000;
+
+// LOAD SAVED FEE DATA
+sessionStorage.removeItem("feeData");
+let amountPaid = 0;
+let payments = [];
+// LOAD PAYMENT HISTORY
+
+function loadPaymentHistory() {
+
+    const savedFees = sessionStorage.getItem("feeData");
+
+    let payments = [];
+
+    if (savedFees) {
+
+        const feeData = JSON.parse(savedFees);
+
+        payments = feeData.payments || [];
+
+    }
+
+    // Total transactions
+
+    document.getElementById("totalTransactions").textContent =
+        payments.length;
+
+    // Total amount paid
+
+    const total = payments.reduce(
+        (sum, payment) => sum + Number(payment.amount),
+        0
+    );
+
+    document.getElementById("totalAmountPaid").textContent =
+        "₹" + total.toLocaleString("en-IN");
+
+    // Display transaction records
+
+    const table = document.getElementById(
+        "paymentHistoryTableBody"
+    );
+
+    if (payments.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    No payment records available.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    table.innerHTML = payments.map((payment, index) => `
+
+        <tr>
+
+            <td>${payment.transactionId || "N/A"}</td>
+
+            <td>${payment.date}</td>
+
+            <td>
+                ₹${Number(payment.amount).toLocaleString("en-IN")}
+            </td>
+
+            <td>${payment.method}</td>
+
+            <td>${payment.bank || "N/A"}</td>
+
+            <td class="payment-status">
+                ${payment.status || "Demo Recorded"}
+            </td>
+
+            <td>
+                <button type="button"
+                    onclick="printPaymentReceipt(${index})">
+                    Print Receipt
+                </button>
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+
+
+// Handle Demo Payment
+// PAYMENT GATEWAY SYSTEM
+
+let pendingAmount = 0;
+let pendingMethod = "";
+
+document.getElementById("feeForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const amount = Number(
+        document.getElementById("feeAmount").value
+    );
+
+    const method =
+        document.getElementById("paymentMethod").value;
+
+    const remaining = TOTAL_FEE - amountPaid;
+    // Update dashboard fee summary
+document.getElementById("dashboardRemaining").textContent =
+    "₹" + remaining.toLocaleString("en-IN");
+
+    if (amount <= 0 || amount > remaining || !method) {
+
+        document.getElementById("paymentMessage").textContent =
+            "Please enter a valid amount and payment method.";
+
+        return;
+
+    }
+
+    pendingAmount = amount;
+    pendingMethod = method;
+
+    openPaymentGateway(amount, method);
+
+});
+
+
+// OPEN PAYMENT WINDOW
+
+function openPaymentGateway(amount, method) {
+
+    document.getElementById("paymentGateway").style.display =
+        "block";
+
+    document.getElementById("gatewayAmount").textContent =
+        "Amount: ₹" + amount.toLocaleString("en-IN");
+
+    document.getElementById("gatewayMethod").textContent =
+        "Payment Method: " + method;
+
+    document.getElementById("cardPayment").style.display = "none";
+    document.getElementById("netBanking").style.display = "none";
+    document.getElementById("upiPayment").style.display = "none";
+    document.getElementById("paymentSuccess").style.display = "none";
+
+    if (method === "Credit Card" || method === "Debit Card") {
+
+        document.getElementById("cardPayment").style.display =
+            "block";
+
+    }
+
+    else if (method === "Net Banking") {
+
+        document.getElementById("netBanking").style.display =
+            "block";
+
+    }
+
+    else if (method === "UPI") {
+
+        document.getElementById("upiPayment").style.display =
+            "block";
+
+        generateDemoQR();
+
+    }
+
+}
+// RETURN TO FEES
+
+function returnToFees() {
+    document.getElementById("paymentGateway").style.display = "none";
+    openFolder("Fees");
+}
+
+
+// GENERATE DEMO QR CODE
+
+function generateDemoQR() {
+
+    const qrContainer = document.getElementById("upiQr");
+
+    qrContainer.innerHTML = "";
+
+    const qrData = "DEMO PAYMENT ONLY - Amount: ₹" + pendingAmount;
+
+    const qrImage = document.createElement("img");
+
+    qrImage.src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
+        encodeURIComponent(qrData);
+
+    qrImage.alt = "Demo payment QR code";
+
+    qrImage.style.width = "200px";
+    qrImage.style.height = "200px";
+
+    qrImage.onerror = function() {
+
+        qrContainer.innerHTML =
+            "<p>QR code could not load. Please check your internet connection.</p>";
+
+    };
+
+    qrContainer.appendChild(qrImage);
+
+}
+
+// SIMULATE PAYMENT
+
+function simulatePayment() {
+
+    if (
+        pendingMethod === "Net Banking" &&
+        document.getElementById("bankName").value === ""
+    ) {
+
+        alert("Please select a bank.");
+        return;
+
+    }
+
+    document.getElementById("cardPayment").style.display = "none";
+    document.getElementById("netBanking").style.display = "none";
+    document.getElementById("upiPayment").style.display = "none";
+
+    document.getElementById("paymentSuccess").style.display =
+        "block";
+
+    document.getElementById("successMessage").textContent =
+        "Demo payment of ₹" +
+        pendingAmount.toLocaleString("en-IN") +
+        " completed successfully using " +
+        pendingMethod +
+        ". No money was transferred.";
+
+}
+
+
+// COMPLETE PAYMENT AND SAVE RECORD
+
+function finishPayment() {
+
+    // Prevent recording an empty or duplicate payment
+    if (pendingAmount <= 0) {
+        return;
+    }
+
+    // Update total paid
+    amountPaid += pendingAmount;
+
+    // Save transaction
+    payments.unshift({
+
+        transactionId: "TXN" + Date.now(),
+
+        date: new Date().toLocaleDateString("en-IN"),
+
+        amount: pendingAmount,
+
+        method: pendingMethod,
+
+        bank: pendingMethod === "Net Banking"
+            ? document.getElementById("bankName").value
+            : "N/A",
+
+        status: "Demo Recorded"
+
+    });
+
+    // Save payment data
+    sessionStorage.setItem("feeData", JSON.stringify({
+
+        amountPaid: amountPaid,
+        payments: payments
+
+    }));
+
+    // Update fee account
+    updateFeeAccount();
+
+    // Update dashboard remaining balance
+    const remaining = TOTAL_FEE - amountPaid;
+
+    document.getElementById("dashboardRemaining").textContent =
+        "₹" + remaining.toLocaleString("en-IN");
+
+    // Update payment history
+    loadPaymentHistory();
+
+    // Show success message
+    document.getElementById("paymentMessage").textContent =
+        "Demo payment recorded successfully!";
+
+    // Reset form
+    document.getElementById("feeForm").reset();
+
+    // Hide payment gateway
+    document.getElementById("paymentGateway").style.display =
+        "none";
+
+    document.getElementById("paymentSuccess").style.display =
+        "none";
+
+    // Reset gateway sections for next payment
+    document.getElementById("cardPayment").style.display = "none";
+    document.getElementById("netBanking").style.display = "none";
+    document.getElementById("upiPayment").style.display = "none";
+
+    // Reset pending payment
+    pendingAmount = 0;
+    pendingMethod = "";
+
+}
+// CANCEL PAYMENT
+
+function cancelPayment() {
+
+    document.getElementById("paymentGateway").style.display =
+        "none";
+
+    pendingAmount = 0;
+    pendingMethod = "";
+
+}
+// UPDATE FEE ACCOUNT
+
+function updateFeeAccount() {
+
+    const remaining = TOTAL_FEE - amountPaid;
+
+    const cards = document.querySelectorAll(".fee-card p");
+
+    cards[0].textContent =
+        "₹" + TOTAL_FEE.toLocaleString("en-IN");
+
+    cards[1].textContent =
+        "₹" + amountPaid.toLocaleString("en-IN");
+
+    cards[2].textContent =
+        "₹" + remaining.toLocaleString("en-IN");
+
+    document.getElementById("feeAmount").max = remaining;
+
+    const history = document.getElementById("paymentHistory");
+
+    if (payments.length === 0) {
+
+        history.innerHTML = `
+            <tr>
+                <td colspan="6">No new payments recorded.</td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    history.innerHTML = payments.map((payment, index) => `
+        <tr>
+            <td>${payment.date}</td>
+
+            <td>
+                ₹${Number(payment.amount).toLocaleString("en-IN")}
+            </td>
+
+            <td>${payment.method}</td>
+
+            <td>${payment.bank || "N/A"}</td>
+
+            <td>${payment.status || "Demo Recorded"}</td>
+
+            <td>
+                <button type="button"
+                    onclick="printPaymentReceipt(${index})">
+                    Print Receipt
+                </button>
+            </td>
+        </tr>
+    `).join("");
+
+}
+// Initialize Fee Account
+
+updateFeeAccount();
+// LOAD STUDENT PROFILE
+
+async function loadProfile() {
+
+    const savedStudent = JSON.parse(
+        sessionStorage.getItem("studentData")
+    );
+
+    if (!savedStudent) return;
+
+    try {
+
+        const response = await fetch(
+            `/api/students/${encodeURIComponent(savedStudent.admission)}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Student not found in database");
+        }
+
+        const student = await response.json();
+
+        // Update profile using database data
+
+        document.getElementById("profileName").textContent =
+            student.student_name;
+
+        document.getElementById("profileClass").textContent =
+            "Class " + student.class_name;
+
+        document.getElementById("profileStudentName").textContent =
+            student.student_name;
+
+        document.getElementById("profileStudentClass").textContent =
+            student.class_name;
+
+        document.getElementById("profileRoll").textContent =
+            student.roll_number;
+
+        document.getElementById("profileAdmission").textContent =
+            student.admission_number;
+
+        document.getElementById("profileDob").textContent =
+            student.date_of_birth;
+
+        document.getElementById("profileEmail").textContent =
+            student.email;
+
+    } catch (error) {
+
+        console.error("Profile loading error:", error);
+
+        alert("Unable to load student profile from database.");
+
+    }
+
+}
+
+
+// EDIT PROFILE
+
+function editProfile() {
+
+    const student = JSON.parse(
+        sessionStorage.getItem("studentData")
+    );
+
+    document.getElementById("editName").value = student.name;
+    document.getElementById("editClass").value = student.studentClass;
+    document.getElementById("editRoll").value = student.roll;
+    document.getElementById("editAdmission").value = student.admission;
+    document.getElementById("editDob").value = student.dob;
+    document.getElementById("editEmail").value = student.email;
+
+    document.getElementById("profileForm").style.display = "block";
+
+    document.getElementById("profileMessage").textContent = "";
+
+}
+
+
+// SAVE PROFILE CHANGES
+
+document.getElementById("profileForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const student = {
+
+        name: document.getElementById("editName").value,
+        studentClass: document.getElementById("editClass").value,
+        roll: document.getElementById("editRoll").value,
+        admission: document.getElementById("editAdmission").value,
+        dob: document.getElementById("editDob").value,
+        email: document.getElementById("editEmail").value
+
+    };
+
+    sessionStorage.setItem(
+        "studentData",
+        JSON.stringify(student)
+    );
+
+    loadProfile();
+
+    document.getElementById("profileForm").style.display = "none";
+
+    document.getElementById("profileMessage").textContent =
+        "Profile updated successfully!";
+
+    // Update dashboard information too
+
+    showDashboard(student);
+
+    document.getElementById("dashboardPage").style.display = "block";
+
+    document.getElementById("folderContent").style.display = "block";
+
+    document.querySelector(".folders").style.display = "none";
+
+    document.querySelector(".student-details").style.display = "none";
+
+    document.querySelector(".welcome").style.display = "none";
+
+});
+
+
+// CANCEL EDITING
+
+function cancelEdit() {
+
+    document.getElementById("profileForm").style.display = "none";
+
+}
+// LOAD PAYMENT HISTORY
+
+function loadPaymentHistory() {
+
+    const savedFees = sessionStorage.getItem("feeData");
+
+    let payments = [];
+
+    if (savedFees) {
+
+        const feeData = JSON.parse(savedFees);
+
+        payments = feeData.payments || [];
+
+    }
+
+    // Calculate total transactions
+
+    document.getElementById("totalTransactions").textContent =
+        payments.length;
+
+    // Calculate total amount paid
+
+    const total = payments.reduce(
+        (sum, payment) => sum + Number(payment.amount),
+        0
+    );
+
+    document.getElementById("totalAmountPaid").textContent =
+        "₹" + total.toLocaleString("en-IN");
+
+    // Display transaction records
+
+    const table = document.getElementById(
+        "paymentHistoryTableBody"
+    );
+
+    if (payments.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5">
+                    No payment records available.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    table.innerHTML = payments.map(payment => `
+
+        <tr>
+
+            <td>${payment.transactionId || "N/A"}</td>
+
+            <td>${payment.date}</td>
+
+            <td>
+                ₹${Number(payment.amount).toLocaleString("en-IN")}
+            </td>
+
+            <td>${payment.method}</td>
+
+            <td class="payment-status">
+                ${payment.status || "Demo Recorded"}
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+// PRINT PAYMENT RECEIPT
+
+function printPaymentReceipt(index) {
+
+    const feeData = JSON.parse(
+        sessionStorage.getItem("feeData") || "{}"
+    );
+
+    const payment = feeData.payments[index];
+
+    const student = JSON.parse(
+        sessionStorage.getItem("studentData") || "{}"
+    );
+
+    if (!payment || !student.name) {
+
+        alert("Payment or student details could not be found.");
+        return;
+
+    }
+
+    const receiptWindow = window.open("", "_blank");
+
+    if (!receiptWindow) {
+
+        alert("Please allow pop-ups to print the receipt.");
+        return;
+
+    }
+
+    const bank = payment.bank || "N/A";
+
+    receiptWindow.document.write(`
+
+        <!DOCTYPE html>
+
+        <html>
+
+        <head>
+
+            <title>Fee Payment Receipt</title>
+
+            <style>
+
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 35px;
+                    color: #263445;
+                }
+
+                .receipt {
+                    max-width: 700px;
+                    margin: auto;
+                    border: 2px solid #173b65;
+                    padding: 30px;
+                }
+
+                h1, h2 {
+                    text-align: center;
+                    color: #173b65;
+                }
+
+                .subtitle {
+                    text-align: center;
+                    color: #666;
+                }
+
+                hr {
+                    margin: 20px 0;
+                }
+
+                .details p {
+                    margin: 12px 0;
+                }
+
+                .amount {
+                    font-size: 24px;
+                    font-weight: bold;
+                    color: #187443;
+                    text-align: center;
+                    margin: 25px 0;
+                }
+
+                .footer {
+                    text-align: center;
+                    margin-top: 30px;
+                    font-size: 13px;
+                    color: #777;
+                }
+
+                .status {
+                    color: #187443;
+                    font-weight: bold;
+                }
+
+                @media print {
+
+                    body {
+                        padding: 0;
+                    }
+
+                    .receipt {
+                        border: 2px solid #173b65;
+                    }
+
+                }
+
+            </style>
+
+        </head>
+
+        <body>
+
+            <div class="receipt">
+
+                <h1>Student Management Portal</h1>
+
+                <p class="subtitle">
+                    Fee Payment Receipt
+                </p>
+
+                <hr>
+
+                <h2>Student Details</h2>
+
+                <div class="details">
+
+                    <p>
+                        <strong>Student Name:</strong>
+                        ${student.name}
+                    </p>
+
+                    <p>
+                        <strong>Class:</strong>
+                        ${student.studentClass}
+                    </p>
+
+                    <p>
+                        <strong>Roll Number:</strong>
+                        ${student.roll}
+                    </p>
+
+                    <p>
+                        <strong>Admission Number:</strong>
+                        ${student.admission}
+                    </p>
+
+                </div>
+
+                <hr>
+
+                <h2>Payment Details</h2>
+
+                <div class="details">
+
+                    <p>
+                        <strong>Receipt / Transaction ID:</strong>
+                        ${payment.transactionId}
+                    </p>
+
+                    <p>
+                        <strong>Payment Date:</strong>
+                        ${payment.date}
+                    </p>
+
+                    <p>
+                        <strong>Payment Method:</strong>
+                        ${payment.method}
+                    </p>
+
+                    <p>
+                        <strong>Bank:</strong>
+                        ${bank}
+                    </p>
+
+                    <p>
+                        <strong>Payment Status:</strong>
+                        <span class="status">
+                            ${payment.status}
+                        </span>
+                    </p>
+
+                </div>
+
+                <div class="amount">
+
+                    Amount Paid:
+                    ₹${Number(payment.amount).toLocaleString("en-IN")}
+
+                </div>
+
+                <hr>
+
+                <div class="footer">
+
+                    <p>
+                        This is a computer-generated receipt.
+                    </p>
+
+                    <p>
+                        Demonstration portal — no actual payment was processed.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <script>
+
+                window.onload = function() {
+
+                    window.print();
+
+                };
+
+            <\/script>
+
+        </body>
+
+        </html>
+
+    `);
+
+    receiptWindow.document.close();
+
+}
+// NOTIFICATIONS SYSTEM
+
+function updateNotificationCount() {
+
+    const notifications = document.querySelectorAll(".notification");
+
+    const unread = document.querySelectorAll(
+        ".notification.unread"
+    );
+
+    document.getElementById("totalNotifications").textContent =
+        notifications.length;
+
+    document.getElementById("unreadNotifications").textContent =
+        unread.length;
+        // Update dashboard notification summary
+document.getElementById("dashboardNotifications").textContent =
+    unread.length;
+}
+
+
+// MARK INDIVIDUAL NOTIFICATION AS READ
+
+function markRead(button) {
+
+    const notification = button.closest(".notification");
+
+    notification.classList.remove("unread");
+    notification.classList.add("read");
+
+    button.textContent = "Read";
+    button.disabled = true;
+
+    updateNotificationCount();
+}
+
+
+// MARK ALL NOTIFICATIONS AS READ
+
+function markAllRead() {
+
+    const notifications = document.querySelectorAll(
+        ".notification.unread"
+    );
+
+    notifications.forEach(notification => {
+
+        notification.classList.remove("unread");
+        notification.classList.add("read");
+
+        const button = notification.querySelector("button");
+
+        button.textContent = "Read";
+        button.disabled = true;
+
+    });
+
+    updateNotificationCount();
+}
+
+
+// INITIALIZE NOTIFICATIONS
+
+updateNotificationCount();
+// LOAD REPORT CARD
+
+function loadReportCard() {
+
+    const student = JSON.parse(
+        sessionStorage.getItem("studentData")
+    );
+
+    if (!student) return;
+
+    document.getElementById("reportName").textContent =
+        student.name;
+
+    document.getElementById("reportClass").textContent =
+        student.studentClass;
+
+    document.getElementById("reportRoll").textContent =
+        student.roll;
+
+    document.getElementById("reportAdmission").textContent =
+        student.admission;
+
+}
+
+
+// PRINT REPORT CARD
+
+function printReportCard() {
+
+    window.print();
+
+}
+</script>
+</body>
+</html>

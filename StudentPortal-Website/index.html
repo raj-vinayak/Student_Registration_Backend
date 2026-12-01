@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | Smart Student Management</title>
+    <meta name="description" content="A smarter way to manage student registration, fees, records and student information.">
+    <link rel="stylesheet" href="style1.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">S</span>
+            <span>Student<span class="logo-light">Registration</span></span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+    <a href="#features">Features</a>
+    <a href="#preview">Product</a>
+    <a href="#about">About</a>
+    <a href="admin-login.html" class="admin-nav-link">Admin Login</a>
+    <a href="#contact" class="nav-contact">Contact Us ↗</a>
+</div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="announcement">
+                <span class="announcement-dot"></span>
+                Student management, simplified
+            </div>
+
+            <h1>
+                Managing students.<br>
+                <span class="gradient-text">Made easier.</span>
+            </h1>
+
+            <p class="hero-description">
+                Everything your institute needs to manage student registrations,
+                fee records and information — all in one simple dashboard.
+            </p>
+
+            <div class="hero-buttons">
+            <a href="student-portal.html" class="btn-primary">
+                Explore the product <span>→</span>
+            </a>
+
+                <a href="#features" class="btn-secondary">
+                    Discover features
+                </a>
+            </div>
+
+            <div class="hero-trust">
+                <div class="trust-item">
+                    <span class="trust-icon">✓</span>
+                    Easy to use
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">✓</span>
+                    All-in-one management
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">✓</span>
+                    Simple interface
+                </div>
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD MOCKUP -->
+        <div class="hero-visual">
+            <div class="visual-glow"></div>
+
+            <div class="dashboard-window">
+
+                <div class="dashboard-topbar">
+                    <div class="window-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="window-title">Student Dashboard</div>
+                    <div class="window-avatar">A</div>
+                </div>
+
+                <div class="dashboard-layout">
+
+                    <aside class="dashboard-sidebar">
+                        <div class="mini-brand">S<span>.</span></div>
+
+                        <div class="side-item active">▦</div>
+                        <div class="side-item">♙</div>
+                        <div class="side-item">₹</div>
+                        <div class="side-item">▤</div>
+                        <div class="side-item">⚙</div>
+                    </aside>
+
+                    <div class="dashboard-main">
+                        <div class="dash-heading">
+                            <div>
+                                <p class="dash-greeting">Welcome back 👋</p>
+                                <h3>Dashboard Overview</h3>
+                            </div>
+                            <span class="dash-date">Academic Session</span>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-label">Total Students</span>
+                                <div class="stat-number">248</div>
+                                <span class="stat-note">Registered students</span>
+                            </div>
+
+                            <div class="stat-card">
+                                <span class="stat-label">Fees Collected</span>
+                                <div class="stat-number">₹8.4L</div>
+                                <span class="stat-note">Payment overview</span>
+                            </div>
+
+                            <div class="stat-card">
+                                <span class="stat-label">Pending Fees</span>
+                                <div class="stat-number">₹2.1L</div>
+                                <span class="stat-note">Remaining balance</span>
+                            </div>
+                        </div>
+
+                        <div class="dash-lower">
+
+                            <div class="chart-card">
+                                <div class="chart-heading">
+                                    <span>Registration activity</span>
+                                    <span class="chart-tag">Overview</span>
+                                </div>
+
+                                <div class="chart">
+                                    <div class="chart-bars">
+                                        <div class="bar" style="height:35%"></div>
+                                        <div class="bar" style="height:55%"></div>
+                                        <div class="bar" style="height:42%"></div>
+                                        <div class="bar" style="height:72%"></div>
+                                        <div class="bar" style="height:60%"></div>
+                                        <div class="bar highlight" style="height:88%"></div>
+                                        <div class="bar" style="height:66%"></div>
+                                    </div>
+                                    <div class="chart-labels">
+                                        <span>Mon</span><span>Tue</span><span>Wed</span>
+                                        <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="activity-card">
+                                <div class="chart-heading">
+                                    <span>Recent activity</span>
+                                </div>
+
+                                <div class="activity-row">
+                                    <span class="activity-avatar blue">RK</span>
+                                    <div>
+                                        <strong>New registration</strong>
+                                        <small>Student added</small>
+                                    </div>
+                                </div>
+
+                                <div class="activity-row">
+                                    <span class="activity-avatar purple">AS</span>
+                                    <div>
+                                        <strong>Fee recorded</strong>
+                                        <small>Payment updated</small>
+                                    </div>
+                                </div>
+
+                                <div class="activity-row">
+                                    <span class="activity-avatar green">PM</span>
+                                    <div>
+                                        <strong>Record updated</strong>
+                                        <small>Student profile</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="floating-card floating-card-top">
+                <span class="floating-check">✓</span>
+                <div>
+                    <strong>Registration complete</strong>
+                    <small>Student record added</small>
+                </div>
+            </div>
+
+            <div class="floating-card floating-card-bottom">
+                <div class="floating-icon">₹</div>
+                <div>
+                    <strong>Fee management</strong>
+                    <small>Track payments easily</small>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features section" id="features">
+        <div class="section-heading">
+            <span class="section-tag">FEATURES</span>
+            <h2>Everything you need.<br><span class="gradient-text">Nothing you don't.</span></h2>
+            <p>Designed to simplify everyday administrative tasks for educational institutes.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon icon-blue">♙</div>
+                <h3>Student Registration</h3>
+                <p>Register students and organise their information through a structured digital form.</p>
+                <span class="feature-arrow">↗</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon icon-purple">₹</div>
+                <h3>Fee Management</h3>
+                <p>Maintain fee records, monitor payments and view remaining balances.</p>
+                <span class="feature-arrow">↗</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon icon-green">▤</div>
+                <h3>Payment Records</h3>
+                <p>Keep transaction entries organised with payment history and receipts.</p>
+                <span class="feature-arrow">↗</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon icon-orange">▦</div>
+                <h3>Student Dashboard</h3>
+                <p>Access key student information from a central dashboard.</p>
+                <span class="feature-arrow">↗</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon icon-pink">▣</div>
+                <h3>Student Records</h3>
+                <p>Keep profiles and academic information organised in one place.</p>
+                <span class="feature-arrow">↗</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon icon-cyan">♧</div>
+                <h3>Notifications</h3>
+                <p>Display important updates and reminders in the student portal.</p>
+                <span class="feature-arrow">↗</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PRODUCT PREVIEW -->
+    <section class="preview-section section" id="preview">
+        <div class="preview-content">
+            <span class="section-tag">BUILT FOR SIMPLICITY</span>
+            <h2>Less paperwork.<br>More <span class="gradient-text">organisation.</span></h2>
+
+            <p>
+                A clean, straightforward interface that helps administrators
+                organise student information without unnecessary complexity.
+            </p>
+
+            <div class="preview-points">
+                <div><span>✓</span> Quick access to student details</div>
+                <div><span>✓</span> Organised fee records</div>
+                <div><span>✓</span> Convenient record management</div>
+                <div><span>✓</span> Simple dashboard navigation</div>
+            </div>
+
+            <a href="student-portal.html" class="btn-primary">
+                Try the live demo <span>→</span>
+            </a>
+        </div>
+
+        <div class="preview-visual">
+            <div class="preview-decoration"></div>
+
+            <div class="preview-card">
+                <div class="preview-card-header">
+                    <div class="preview-brand">
+                        <div class="logo-icon small">S</div>
+                        <span>Student Portal</span>
+                    </div>
+                    <span class="preview-status">● Online</span>
+                </div>
+
+                <div class="preview-profile">
+                    <div class="profile-circle">ST</div>
+                    <div>
+                        <h3>Student Profile</h3>
+                        <p>Manage student information</p>
+                    </div>
+                </div>
+
+                <div class="preview-information">
+                    <div class="info-box">
+                        <small>Student Name</small>
+                        <strong>Student Name</strong>
+                    </div>
+                    <div class="info-box">
+                        <small>Registration ID</small>
+                        <strong>STU-2026-001</strong>
+                    </div>
+                    <div class="info-box">
+                        <small>Course</small>
+                        <strong>Academic Program</strong>
+                    </div>
+                    <div class="info-box">
+                        <small>Account Status</small>
+                        <strong class="status-active">Active</strong>
+                    </div>
+                </div>
+
+                <div class="preview-progress">
+                    <div class="progress-heading">
+                        <span>Fee overview</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="preview-bottom">
+                    <div>
+                        <small>Amount paid</small>
+                        <strong>₹37,500</strong>
+                    </div>
+                    <div>
+                        <small>Balance</small>
+                        <strong>₹12,500</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section section" id="about">
+        <div class="about-box">
+            <div class="about-text">
+                <span class="section-tag">OUR PURPOSE</span>
+                <h2>Technology should make everyday work <span class="gradient-text">simpler.</span></h2>
+                <p>
+                    Student Registration is designed with a simple goal:
+                    make student administration easier, more organised
+                    and accessible through a straightforward digital experience.
+                </p>
+            </div>
+
+            <div class="about-stat-grid">
+                <div class="about-stat">
+                    <span>01</span>
+                    <strong>Simple</strong>
+                    <small>Easy-to-understand interface</small>
+                </div>
+                <div class="about-stat">
+                    <span>02</span>
+                    <strong>Organised</strong>
+                    <small>Information in one place</small>
+                </div>
+                <div class="about-stat">
+                    <span>03</span>
+                    <strong>Practical</strong>
+                    <small>Built around everyday needs</small>
+                </div>
+                <div class="about-stat">
+                    <span>04</span>
+                    <strong>Accessible</strong>
+                    <small>Designed for convenient use</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="contact-section section" id="contact">
+        <div class="contact-glow"></div>
+        <span class="section-tag">LET'S CONNECT</span>
+        <h2>Ready to simplify<br><span>student management?</span></h2>
+        <p>Interested in exploring the platform for your institute? Let's talk.</p>
+
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rajvinayak246%40gmail.com&su=Student%20Registration%20Product%20Enquiry"target="_blank"class="btn-white">
+            Contact us <span>→</span>
+        </a>
+        <div class="contact-note">We'd love to hear from you.</div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+    <a href="#" class="logo footer-logo">
+        <span class="logo-icon">S</span>
+        <span>Student<span class="logo-light">Registration</span></span>
+    </a>
+
+    <p>Making student administration simpler.</p>
+
+    <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> Student Registration</span>
+        <a href="#top">Back to top ↑</a>
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
